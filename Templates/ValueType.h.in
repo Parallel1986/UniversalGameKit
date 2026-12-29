@@ -1,0 +1,15 @@
+#pragma once
+
+namespace UGK
+{
+    // Replace FExample with the domain-neutral name of the value type.
+    class FExample final
+    {
+    public:
+        explicit constexpr FExample(int value) noexcept : m_value(value) {}
+        [[nodiscard]] constexpr int GetValue() const noexcept { return m_value; }
+
+    private:
+        int m_value;
+    };
+}

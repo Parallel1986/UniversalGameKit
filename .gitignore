@@ -1,0 +1,15 @@
+/Binaries/
+/Intermediate/
+/DerivedDataCache/
+/Saved/
+/build/
+.vs/
+.idea/
+*.sln
+*.suo
+*.user
+*.VC.db
+*.obj
+*.pdb
+*.exe
+*.patch

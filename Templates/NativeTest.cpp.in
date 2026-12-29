@@ -1,0 +1,7 @@
+#include "UGK/Example.h"
+
+int main()
+{
+    const UGK::FExample item(42);
+    return item.GetValue() == 42 ? 0 : 1;
+}
