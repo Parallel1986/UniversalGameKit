@@ -1,5 +1,20 @@
 # Установка и проверка UGK 0.1.0
 
+## Проверенная конфигурация
+
+Сборка и тест `UGK.Core.EntityId` подтверждены для ревизии `9c6d9d4`:
+
+| Компонент | Значение |
+|---|---|
+| Unreal Engine | 5.9.0-61469031+++UE5+Release-5.9 |
+| Конфигурация | Development Editor Win64 |
+| ОС | Windows 10 Pro 22H2 build 19045.6456 |
+| Visual Studio | Community 2026 18.13.2, MSVC 14.50 |
+| Windows SDK | 10.0.26100.9457 |
+| Тест | `UGK.Core.EntityId` — `Success`, 1 тест |
+
+Полный набор компонентов Visual Studio: [VS2026-18.13.2.vsconfig](VS2026-18.13.2.vsconfig).
+
 ## Перед сборкой на Windows
 
 Цель — UE 5.9.x. Используйте VS 2022 версии 17.14+ либо совместимую VS 2026, рабочую нагрузку «Разработка игр на C++» и Windows SDK 10.0.22621.0 или новее. Для VS 2022 ориентир — MSVC 14.44.35211. Подробности и версии инструментов: [требования Epic](https://dev.epicgames.com/documentation/en-us/unreal-engine/setting-up-visual-studio-development-environment-for-cplusplus-projects-in-unreal-engine?application_version=5.9).
