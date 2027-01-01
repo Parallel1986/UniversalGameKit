@@ -5,7 +5,7 @@ Base kit for creating transport games
 
 Целевая версия — **UE 5.9**. Сборка плагина в редакторе (Development Editor Win64) и тест `UGK.Core.EntityId` подтверждены. [Решение и критерии проверки](AI/Decisions/ADR-0002-UE59.md).
 
-Модуль `UGKCore` содержит переносимые типы `UGK::FEntityId` и `UGK::FSimulationClock`. Это исходники, а не готовые бинарные файлы; для SimulationClock добавлен автономный C++20-тест. Проверка нового типа в редакторе UE ещё ожидает запуска. Собственных ассетов и Blueprint-узлов нет.
+Модуль `UGKCore` содержит переносимые типы `UGK::FEntityId` и `UGK::FSimulationClock`. Это исходники, а не готовые бинарные файлы; автономные тесты C++20 и Automation-тесты обоих типов прошли. Собственных ассетов и Blueprint-узлов нет.
 
 - [Установка, сборка и тесты](Documentation/Installation.md)
 - [Архитектура](AI/ARCHITECTURE.md) и [стиль кода](AI/CODING_STANDARDS.md)

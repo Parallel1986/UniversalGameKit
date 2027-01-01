@@ -28,7 +28,7 @@
 3. В массив `Plugins` файла `.uproject` добавьте объект `{"Name":"UniversalGameKit","Enabled":true}`. Сохраните имеющиеся плагины и не дублируйте запись. Если массива ещё нет, создайте его на верхнем уровне.
 4. Только если игра подключает заголовки UGK: в конструкторе игрового `.Build.cs` добавьте `PrivateDependencyModuleNames.Add("UGKCore");` для использования в `.cpp` или `PublicDependencyModuleNames.Add("UGKCore");` при экспорте в публичном заголовке. Не добавляйте оба варианта.
 5. Пересоздайте файлы проекта Visual Studio через контекстное меню `.uproject`. Выберите **Development Editor / Win64** и соберите цель редактора проекта. Не пытайтесь собрать `.uplugin` как отдельную программу.
-6. Откройте редактор, проверьте включение Universal Game Kit. В консоли редактора запустите `Automation RunTests UGK.Core.EntityId`. Ожидается один успешный тест. Если тест не найден, проверьте загрузку модуля и наличие `WITH_DEV_AUTOMATION_TESTS` в сборке. Отсутствие теста не считается успехом.
+6. Откройте редактор, проверьте включение Universal Game Kit. В консоли редактора запустите `Automation RunTests UGK.Core.EntityId` и `Automation RunTests UGK.Core.SimulationClock`. Для каждого ожидается один обнаруженный и успешно пройденный тест. Если тест не найден, проверьте загрузку модуля и наличие `WITH_DEV_AUTOMATION_TESTS` в сборке. Отсутствие теста не считается успехом.
 
 ## Автономная проверка без UE
 
@@ -77,3 +77,14 @@ Automation RunTests UGK.Core.EntityId
 ```
 
 Ожидается по одному обнаруженному и успешно пройденному тесту. Автономный тест не заменяет проверку сборки плагина и Automation-тестов в UE. Точный объём этапа и инварианты описаны в [UGK-001](../AI/Tasks/UGK-001-SimulationClock.md).
+
+## Результат UE Automation для UGK-001
+
+В Unreal Engine 5.9.0 (Development Editor Win64) проверены оба теста:
+
+| Команда | Результат |
+|---|---|
+| `Automation RunTests UGK.Core.SimulationClock` | Найден 1 тест, `Success` |
+| `Automation RunTests UGK.Core.EntityId` | Найден 1 тест, `Success` |
+
+В логе EntityId также встречаются предупреждения MetaSound о регистрации тегов других automation-тестов. Запуск UGK прошёл успешно: фильтр обнаружил один тест `UGK.Core.EntityId`, он завершился `Success`. Эти предупреждения не являются ошибками UGK-тестов.
